@@ -1,11 +1,11 @@
-#!name=AMap Pure v0.6.2-alpha
+#!name=AMap Pure v0.6.3-alpha
 #!desc=首页推荐、信息流、驾车路线推广及扫街榜悬浮按钮精简，保留正常地图和导航功能（实验版）。
 #!category=ADBlock
 
 [Script]
 AMap Pure Home = type=http-response,pattern=^https://ai\.amap\.com/v1/ai_rec/home_qs(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/51783b02cbfff76f089da061f321a837ab99c1dd/modules/AMap-Pure/amap-pure.js,requires-body=true,max-size=524288,timeout=5
 
-AMap Pure Search Config = type=http-response,pattern=^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/bd8769db9488e6d7ab2cc715c8c77d90dec699aa/modules/AMap-Pure/amap-search-config.js,requires-body=true,max-size=1048576,timeout=5
+AMap Pure Search Config = type=http-response,pattern=^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/cfe5788a3e10e1fa2048b4cd2660dbac177baab4/modules/AMap-Pure/amap-search-config.js,requires-body=true,max-size=1048576,timeout=5
 
 AMap Pure Map Assets = type=http-response,pattern=^https://m5\.amap\.com/ws/faas/amap-navigation/main-page-(?:assets|aiqs)(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/939f62a9875796f79b5ce780f0d0be7a18e2af53/modules/AMap-Pure/amap-map-assets.js,requires-body=true,max-size=524288,timeout=5
 
