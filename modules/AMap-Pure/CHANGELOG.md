@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.5-alpha — 2026-11-29
+
+- v0.5.4 用户确认重新进入高德后观星卡消失；本次未证实服务器再次下发，记为界面回归通过。
+- 针对扫街榜悬浮按钮，改用移除精准匹配的 `business_position` 与 `UserAssetsVirtualCard.bizData.newIcon` 对象，替代旧 switch=0 策略；校验名称、类型、scheme、准确动画路径及 switch 字符串类型。保留33个 mapBizList 条目及 vernier/category_conf/category_conf_md5 等其他字段，不拦截动画下载。
+- 历史实际样本274688/274777及反向对照15项通过。客户端缺字段时的行为、缓存刷新及实机效果待验证；先维持登录安装新版观察是否有新配置请求，必要时再安排清洁安装。其他三个脚本固定版本保持不变。
+
 ## v0.5.4-alpha — 2026-11-29
 
 - 18:22:38 实机首页脚本输出发现 `AI观星引导卡`，与用户截图一致。独立 `double_feed/qs_feeds` 事件，WaterfallContainer 内唯一 NestCard/子组件，标题“抬头看看，今晚有哪些星座？”、按钮“去观星”。是否傍晚触发尚未验证。
