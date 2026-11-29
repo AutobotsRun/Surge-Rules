@@ -1,9 +1,9 @@
-#!name=AMap Pure v0.1-alpha
-#!desc=仅移除首页 AI 天气及排行榜卡片；保留快捷地点。备用机实验版。
+#!name=AMap Pure v0.2-alpha
+#!desc=移除天气及排行榜卡片，实验性隐藏 FeedTab；保留快捷地点。
 #!category=ADBlock
 
 [Script]
-AMap Pure Home = type=http-response,pattern=^https://ai\.amap\.com/v1/ai_rec/home_qs(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/2c4892fb6451792f75c6d31c09175161ffdb52c3/modules/AMap-Pure/amap-pure.js,requires-body=true,max-size=524288,timeout=5
+AMap Pure Home = type=http-response,pattern=^https://ai\.amap\.com/v1/ai_rec/home_qs(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/c3f0efb7df649b1c076d444cd5fc2c8ce35cfd23/modules/AMap-Pure/amap-pure.js,requires-body=true,max-size=524288,timeout=5
 
 [MITM]
 hostname = %APPEND% ai.amap.com
