@@ -2,6 +2,10 @@
 
 实验性高德地图首页精简模块，暂不替代原有去广告模块。仅供备用机测试。
 
+## v0.3.1-alpha
+
+修复全新安装时 AOCS 配置正文超过 512 KiB 导致脚本跳过的问题。实测首次响应正文 639,308 字节，Surge 请求记录确认超过上限。仅将 AOCS 响应脚本上限调整为 1 MiB（iOS 默认值），SSE 上限及代码保持不变。首次完整配置已确认三个目标开关均为 1；修复后的实机效果待验证。不要同时启用旧版。
+
 ## v0.3-alpha
 
 新增 AOCS 搜索推荐配置过滤，仅匹配 `m5.amap.com/ws/shield/frogserver/aocs/updatable/1`。当 `his_input_tip` 返回 status=1 且 value 为合法 JSON 对象时，仅将数值 1 的 `pretext_roll_swich`、`new_hotword_flag`、`his_recommend_bangdan` 改为 0。保留版本、状态、其他字段及配置。真实 636 项样本和合成边界样本均通过 Surge 引擎离线验证。实机效果尚待确认；增量更新可能返回空 value，届时原样放行。关闭模块不保证立即恢复客户端已缓存的配置，需要等待正常配置刷新。测试时关闭旧第三方高德模块及其他 AMap Pure 版本，避免干扰。暂不主动伪造配置版本或请求。
