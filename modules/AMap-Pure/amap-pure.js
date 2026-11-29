@@ -1,4 +1,4 @@
-// AMap Pure v0.4.4-alpha — only known home_qs recommendation cards.
+// AMap Pure v0.4.5-alpha — only known home_qs recommendation cards.
 // No network calls, storage, or logging of response contents.
 function clean(body) {
   let removed = 0, changed = 0;
@@ -84,6 +84,34 @@ function cleanPmtPromotion(body) {
   return {out, removed, feedTabs};
 }
 
+function hideContentCenterFeed(body) {
+  let removed = 0;
+  const blocks = body.split(/(\r?\n\r?\n)/);
+  for (let i = 0; i < blocks.length; i += 2) {
+    const lines = blocks[i].split(/\r?\n/);
+    if (lines.length !== 2 || lines[0] !== 'event: data' || !/^data:[ \t]*/.test(lines[1])) continue;
+    let e;
+    try { e = JSON.parse(lines[1].replace(/^data:[ \t]*/, '')); } catch (_) { continue; }
+    const c = e?.component, d = c?.data, layout = d?.data;
+    const region = layout?.regions?.content, modules = layout?.modules;
+    const card = modules?.AiCardContainer_0;
+    if (e?.is_done !== false || c?.type !== 'container' || d?.type !== 'pmt' ||
+        d.sub_type !== 'content_center_feed' || d.module_type !== 'content_center_feed' ||
+        c.extra_info?.cardName !== 'contentCenterFeed' ||
+        c.log_param?.__agent_schema_name !== 'feed_static_pmt' ||
+        layout?.template !== 'aiPmtGenerate' || !Array.isArray(region) ||
+        region.length !== 1 || region[0] !== 'AiCardContainer_0' ||
+        Object.keys(modules ?? {}).length !== 1 || card?.card_id !== 'WaterfallContainer' ||
+        !Array.isArray(card.data?.list) || card.data.list.length !== 0) continue;
+    // Suppress only this verified standalone empty feed activation event.
+    // Retain all other events, sequence values, and the terminal COMPLETE.
+    blocks[i] = '';
+    if (i + 1 < blocks.length) blocks[i + 1] = '';
+    removed++;
+  }
+  return {out: blocks.join(''), removed};
+}
+
 try {
   const body = $response.body;
   // Only touch a complete SSE response; fail open on partial/unknown content.
@@ -94,8 +122,9 @@ try {
     const r = clean(body);
     const p = cleanPmtPromotion(r.out);
     const f = hideFeedTab(p.out);
-    console.log('[AMap Pure] removed=' + r.removed + ' events=' + r.changed + ' feedTabs=' + (f.removed + p.feedTabs) + ' pmt=' + p.removed);
-    $done(r.changed || f.removed || p.removed ? {body: f.out} : {});
+    const c = hideContentCenterFeed(f.out);
+    console.log('[AMap Pure] removed=' + r.removed + ' events=' + r.changed + ' feedTabs=' + (f.removed + p.feedTabs) + ' pmt=' + p.removed + ' contentFeed=' + c.removed);
+    $done(r.changed || f.removed || p.removed || c.removed ? {body: c.out} : {});
   }
 } catch (_) {
   console.log('[AMap Pure] pass: unexpected structure');
