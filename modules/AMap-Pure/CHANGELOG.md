@@ -2,6 +2,9 @@
 
 ## v0.6.3-alpha — 2026-11-29
 
+**20:24 清洁安装首次启动：** 会话202411共7条，290158 完整AOCS提取636项确认 redesign_ab={redesign_new:0,ccard_nofaas:0}，AJX=false、C3 channels.open=0，portal_use_new_quick_link=1及liquid_glass_enable=1保留。截图首次启动已显示运营十宫格及两处角标，矩形默认搜索框、无悬浮按钮及信息流。此前清洁安装偶发同样表现，不能归因于redesign_new=0。新增规则确实命中，但未能阻止本次首次运行的布局切换；需二次冷启动判断是否延迟应用，暂不再改其他字段。关闭首次抓包并另开独立二次会话。
+
+
 - 20:18 联网前后台切换：基础十宫格变为运营布局、两处角标与故宫博物院推荐词出现，矩形搜索框仍保留；会话201728仅捕获289440 AOCS，636项中529项status=2、107项status=3、无status=1且value均为空，不能证明服务器此时下发新配置。相关内存记录未发现其他明确布局接口，抓包范围有限，仍不能排除未覆盖通信。支持首次联网已下载数据、后续联网触发应用的假说，尚未证实。抓包关闭。
 - 对首次会话200113的287318完整响应以120000字节间隔提取重建636项配置，确认 `redesign_ab={redesign_new:1,ccard_nofaas:0}`；另有 `portal_config.portal_use_new_quick_link=1`、`home_search_bar_style.liquid_glass_enable=1` 与 `redesign_quickservice.mid_offset=262`，实际用途仍未知。此次仅在status=1且两个字段严格匹配时将redesign_new改为0，保留ccard_nofaas及其他字段、版本及此前实验开关，其他三个脚本与动画拒绝规则不变。真实配置组重建样本和反向对照14项通过。该开关可能影响较广的UI重设计而非单独十宫格；若异常回退，清洁安装才可排除缓存。仅开发分支，实机待验证。此前两个布局开关未能单独/组合解决问题，保留作控制变量，后续应清理无效实验。
 
