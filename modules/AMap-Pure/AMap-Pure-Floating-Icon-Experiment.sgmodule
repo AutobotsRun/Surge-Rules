@@ -1,0 +1,9 @@
+#!name=AMap Pure Floating Icon Experiment 01
+#!desc=临时单资源实验：仅拦截已确认扫街榜悬浮动画 ZIP；与 v0.5.5-alpha 同时使用，不能清除客户端已有缓存。
+#!category=ADBlock
+
+[URL Rewrite]
+^https://faas-image\.amap\.com/shaolin/images/saojiebang/texticon\.zip(?:\?|$) - reject
+
+[MITM]
+hostname = %APPEND% faas-image.amap.com
