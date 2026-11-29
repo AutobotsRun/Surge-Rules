@@ -1,11 +1,13 @@
-#!name=AMap Pure v0.4.2-alpha
-#!desc=天气、排行榜、搜索热词和已确认的首页打车优惠券、顺风车车主招募精简。
+#!name=AMap Pure v0.4.3-alpha
+#!desc=天气、排行榜、搜索热词和已确认的首页打车优惠券、顺风车车主招募及扫街榜悬浮按钮精简。
 #!category=ADBlock
 
 [Script]
 AMap Pure Home = type=http-response,pattern=^https://ai\.amap\.com/v1/ai_rec/home_qs(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/b3cc7e1a81d36bf063174766c22729ef7f8bcff5/modules/AMap-Pure/amap-pure.js,requires-body=true,max-size=524288,timeout=5
 
 AMap Pure Search Config = type=http-response,pattern=^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/9dada00ea0dcd5250d1328a047de7af115d0b0a9/modules/AMap-Pure/amap-search-config.js,requires-body=true,max-size=1048576,timeout=5
+
+AMap Pure Map Assets = type=http-response,pattern=^https://m5\.amap\.com/ws/faas/amap-navigation/main-page-(?:assets|aiqs)(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/bd1a9cc818f22455649a66154a981450505b7ae5/modules/AMap-Pure/amap-map-assets.js,requires-body=true,max-size=524288,timeout=5
 
 [MITM]
 hostname = %APPEND% ai.amap.com, m5.amap.com
