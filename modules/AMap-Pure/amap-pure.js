@@ -1,4 +1,4 @@
-// AMap Pure v0.4.5-alpha — only known home_qs recommendation cards.
+// AMap Pure v0.5.2-alpha — only known home_qs recommendation cards.
 // No network calls, storage, or logging of response contents.
 function clean(body) {
   let removed = 0, changed = 0;
@@ -84,6 +84,37 @@ function cleanPmtPromotion(body) {
   return {out, removed, feedTabs};
 }
 
+function cleanDestinationTaxi(body) {
+  let removed = 0;
+  const out = body.replace(/^data:[ \t]*([^\r\n]+)(?=\r?$)/gm, (line, json) => {
+    let event, meta;
+    try {
+      event = JSON.parse(json);
+      meta = JSON.parse(decodeURIComponent(event.component.extra_info.meta_info));
+    } catch (_) { return line; }
+    const c = event?.component, d = c?.data, layout = d?.data;
+    const region = layout?.regions?.content, modules = layout?.modules;
+    const card = modules?.PmtContainer, items = card?.data?.cardData?.dataList;
+    if (event?.is_done !== false || c?.type !== 'container' || d?.type !== 'pmt' ||
+        d.sub_type !== 'c2_default' || layout?.template !== 'aiPmtGenerate' ||
+        meta?.agent_name !== '打车QS卡工具' ||
+        !Array.isArray(region) || !region.includes('PmtContainer') ||
+        Object.keys(modules ?? {}).length !== 1 ||
+        card?.card_id !== 'C2TaxiBizContainer' ||
+        card.data?.ruleType !== 'biz_4362' || card.data?.functionType !== 'biz_80013' ||
+        !Array.isArray(items) || items.length !== 1) return line;
+    const item = items[0], dest = item?.protocol?.endName;
+    if (item?.protocol?.cardType !== '2' || typeof dest !== 'string' || !dest.trim() ||
+        item.biz?.title !== '去' + dest || item.biz?.button?.text !== '去打车' ||
+        !Array.isArray(item.biz?.tag) || !item.biz.tag.some(t => t?.text === '行程有保障')) return line;
+    delete layout.modules.PmtContainer;
+    layout.regions.content = region.filter(name => name !== 'PmtContainer' && name !== 'FeedTab');
+    removed++;
+    return 'data: ' + JSON.stringify(event);
+  });
+  return {out, removed};
+}
+
 function hideContentCenterFeed(body) {
   let removed = 0;
   const blocks = body.split(/(\r?\n\r?\n)/);
@@ -121,10 +152,11 @@ try {
   } else {
     const r = clean(body);
     const p = cleanPmtPromotion(r.out);
-    const f = hideFeedTab(p.out);
+    const t = cleanDestinationTaxi(p.out);
+    const f = hideFeedTab(t.out);
     const c = hideContentCenterFeed(f.out);
-    console.log('[AMap Pure] removed=' + r.removed + ' events=' + r.changed + ' feedTabs=' + (f.removed + p.feedTabs) + ' pmt=' + p.removed + ' contentFeed=' + c.removed);
-    $done(r.changed || f.removed || p.removed || c.removed ? {body: c.out} : {});
+    console.log('[AMap Pure] removed=' + r.removed + ' events=' + r.changed + ' feedTabs=' + (f.removed + p.feedTabs) + ' pmt=' + p.removed + ' contentFeed=' + c.removed + ' destinationTaxi=' + t.removed);
+    $done(r.changed || f.removed || p.removed || c.removed || t.removed ? {body: c.out} : {});
   }
 } catch (_) {
   console.log('[AMap Pure] pass: unexpected structure');
