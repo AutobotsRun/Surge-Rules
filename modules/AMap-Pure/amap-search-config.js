@@ -1,4 +1,4 @@
-// AMap Pure v0.4.2-alpha — experimental search shading switch only.
+// AMap Pure v0.5.3-alpha — experimental C3 hint switch, retaining previous search switches.
 // Preserve versions, history, navigation and unrelated entries.
 function cleanSearchConfig(body) {
   if (typeof body !== 'string') return {body, changed: 0};
@@ -28,8 +28,28 @@ function cleanSearchConfig(body) {
   return {body: changed ? JSON.stringify(root) : body, changed};
 }
 
+function cleanC3HintText(body) {
+  if (typeof body !== 'string') return {body, changed:0};
+  let root, cfg;
+  try {
+    root = JSON.parse(body);
+    if (root?.result !== true) return {body, changed:0};
+    const entry = root?.data?.solutions_c3;
+    if (entry?.status !== 1 || typeof entry.value !== 'string' || !entry.value) return {body, changed:0};
+    cfg = JSON.parse(entry.value);
+    if (!cfg || typeof cfg !== 'object' || Array.isArray(cfg)) return {body, changed:0};
+    const hint = cfg['c3.hint_text'];
+    if (!hint || typeof hint !== 'object' || Array.isArray(hint) ||
+        hint.native !== 1 || hint.open !== 1) return {body, changed:0};
+    hint.open = 0;
+    entry.value = JSON.stringify(cfg);
+    return {body:JSON.stringify(root), changed:1};
+  } catch (_) { return {body, changed:0}; }
+}
+
 try {
   const r = cleanSearchConfig($response.body);
-  console.log('[AMap Pure] searchConfig switches=' + r.changed);
-  $done(r.changed ? {body: r.body} : {});
+  const c = cleanC3HintText(r.body);
+  console.log('[AMap Pure] searchConfig switches=' + r.changed + ' c3Hint=' + c.changed);
+  $done(r.changed || c.changed ? {body: c.body} : {});
 } catch (_) { $done({}); }
