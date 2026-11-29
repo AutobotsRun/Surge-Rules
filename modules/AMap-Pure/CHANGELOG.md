@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.4.5-alpha — 2026-11-29
+
+- 16:20 实机滑动抓包 54 条：44 图片、3 视频相关、2 SSE、4 AOCS、1 启动事件；没有 dispatcher 请求。
+- 在 270495 响应中发现独立 `content_center_feed` / `contentCenterFeed` / `feed_static_pmt` 事件，唯一模块为 WaterfallContainer，list 为空，疑似客户端信息流激活信号。
+- 仅删除完全符合实测结构的非终止独立 SSE 事件；其余事件、原序号及 COMPLETE 保留。实测响应及反向对照十二项通过。序号间隙对客户端影响及实际界面效果待验证。
+- v0.4.4 实机首页无接驾推广，三个 SSE 返回均无 FeedTab，但瀑布流仍出现。未确认原始接驾广告是否下发。其他脚本保持不变。
+
 ## v0.4.4-alpha — 2026-11-29
 
 - 实机重启抓包 269957 捕获 `PmtContainer` 内 `biz_4681/biz_80011` 接驾推广，精确匹配协议、按钮、标题及两个保镖标签，删除该模块及其 region 引用。
