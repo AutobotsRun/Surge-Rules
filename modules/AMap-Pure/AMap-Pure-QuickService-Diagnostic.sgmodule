@@ -1,0 +1,6 @@
+#!name=AMap Pure QuickService Diagnostic
+#!desc=临时诊断快捷入口配置来源，仅附加候选域名MITM，无过滤与改写。
+#!category=ADBlock
+
+[MITM]
+hostname = %APPEND% c1.amap.com, c2.amap.com, c3.amap.com, c1-ykx.amap.com, c2-ykx.amap.com, c3-ykx.amap.com
