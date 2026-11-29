@@ -1,4 +1,4 @@
-#!name=AMap Pure v0.5.4-alpha
+#!name=AMap Pure v0.5.5-alpha
 #!desc=首页推荐、信息流及驾车路线规划推广精简；保留停车、未来用时及正常导航功能（实验版）。
 #!category=ADBlock
 
@@ -7,7 +7,7 @@ AMap Pure Home = type=http-response,pattern=^https://ai\.amap\.com/v1/ai_rec/hom
 
 AMap Pure Search Config = type=http-response,pattern=^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/01a7db86bb6dff8e34f1c23c3e933de00b2c6d47/modules/AMap-Pure/amap-search-config.js,requires-body=true,max-size=1048576,timeout=5
 
-AMap Pure Map Assets = type=http-response,pattern=^https://m5\.amap\.com/ws/faas/amap-navigation/main-page-(?:assets|aiqs)(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/bd1a9cc818f22455649a66154a981450505b7ae5/modules/AMap-Pure/amap-map-assets.js,requires-body=true,max-size=524288,timeout=5
+AMap Pure Map Assets = type=http-response,pattern=^https://m5\.amap\.com/ws/faas/amap-navigation/main-page-(?:assets|aiqs)(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/939f62a9875796f79b5ce780f0d0be7a18e2af53/modules/AMap-Pure/amap-map-assets.js,requires-body=true,max-size=524288,timeout=5
 
 AMap Pure Route Preview = type=http-response,pattern=^https://ai\.amap\.com/v1/ai_rec/nav_start(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/80a1f904dd8f6c43bcd4935be5dafe1797604e52/modules/AMap-Pure/amap-nav-start.js,requires-body=true,max-size=1048576,timeout=5
 
