@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.6.1-alpha — 2026-11-29
+
+- 根据用户新目标，优先研究恢复首次启动的基础快捷入口布局，而非仅删除运营角标。复查280544的636项配置，发现 `solutions_c3.c3.homepage_recommend_channels` 为 `{native:1,open:1}`；另有 `MaphomeOperateConfig.isMaphomeOperateByAjx=true`、`main_map_entry`、`redesign_quickservice.mid_offset=262` 等候选，具体作用均待验证。
+- 本次仅在完整下发 status=1 且 native/open 均为数字1时将 `c3.homepage_recommend_channels.open` 改为0；其他配置与原有五项搜索过滤、其余脚本及悬浮资源规则保持不变。真实配置组样本与构造对照共12项通过；整份真实响应运行与实机效果待验证。没有证据证明开关会恢复内置布局，也可能隐藏推荐入口而非回退布局。若增量响应未下发目标组，不判定规则失败；优先观察配置是否命中，不要求立即清洁安装。
+
 ## v0.6.0-alpha — 2026-11-29
 
 - 用户确认按要求连续两次冷启动、登录账号及地图缩放、定位、图层功能回归均通过，扫街榜悬浮按钮未复现。结合 19:01 请求 280925 实际精确拒绝、0 字节及此前配置移除验证，确认当前组合方案通过本轮实机验证。
