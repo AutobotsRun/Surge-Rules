@@ -1,4 +1,4 @@
-// AMap Pure v0.4.1-alpha — only known home_qs recommendation cards.
+// AMap Pure v0.4.4-alpha — only known home_qs recommendation cards.
 // No network calls, storage, or logging of response contents.
 function clean(body) {
   let removed = 0, changed = 0;
@@ -55,6 +55,35 @@ function hideFeedTab(body) {
   return { out, removed };
 }
 
+function cleanPmtPromotion(body) {
+  let removed = 0, feedTabs = 0;
+  const out = body.replace(/^data:[ \t]*([^\r\n]+)(?=\r?$)/gm, (line, json) => {
+    let event;
+    try { event = JSON.parse(json); } catch (_) { return line; }
+    const layout = event?.component?.data?.data;
+    const region = layout?.regions?.content;
+    const card = layout?.modules?.PmtContainer;
+    const items = card?.data?.cardData?.dataList;
+    if (!Array.isArray(region) || !region.includes('PmtContainer') ||
+        card?.card_id !== 'C2TaxiBizContainer' ||
+        card.data?.ruleType !== 'biz_4681' || card.data?.functionType !== 'biz_80011' ||
+        !Array.isArray(items) || items.length !== 1) return line;
+    const item = items[0];
+    if (item?.protocol?.cardType !== '80011' || item.protocol?.btnText !== '去打车' ||
+        item.biz?.button?.text !== '去打车' ||
+        typeof item.biz?.title !== 'string' || !/^现在出发，最快\d+分钟接驾$/.test(item.biz.title) ||
+        item.protocol?.cardTitle !== item.biz.title ||
+        !Array.isArray(item.biz?.tag) ||
+        !['行程保镖','车费保镖'].every(t => item.biz.tag.some(x => x?.text === t))) return line;
+    delete layout.modules.PmtContainer;
+    layout.regions.content = region.filter(name => name !== 'PmtContainer' && name !== 'FeedTab');
+    feedTabs += region.filter(name => name === 'FeedTab').length;
+    removed++;
+    return 'data: ' + JSON.stringify(event);
+  });
+  return {out, removed, feedTabs};
+}
+
 try {
   const body = $response.body;
   // Only touch a complete SSE response; fail open on partial/unknown content.
@@ -63,9 +92,10 @@ try {
     $done({});
   } else {
     const r = clean(body);
-    const f = hideFeedTab(r.out);
-    console.log('[AMap Pure] removed=' + r.removed + ' events=' + r.changed + ' feedTabs=' + f.removed);
-    $done(r.changed || f.removed ? {body: f.out} : {});
+    const p = cleanPmtPromotion(r.out);
+    const f = hideFeedTab(p.out);
+    console.log('[AMap Pure] removed=' + r.removed + ' events=' + r.changed + ' feedTabs=' + (f.removed + p.feedTabs) + ' pmt=' + p.removed);
+    $done(r.changed || f.removed || p.removed ? {body: f.out} : {});
   }
 } catch (_) {
   console.log('[AMap Pure] pass: unexpected structure');
