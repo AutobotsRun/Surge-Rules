@@ -1,9 +1,9 @@
-#!name=AMap Pure v0.5.3-alpha
+#!name=AMap Pure v0.5.4-alpha
 #!desc=首页推荐、信息流及驾车路线规划推广精简；保留停车、未来用时及正常导航功能（实验版）。
 #!category=ADBlock
 
 [Script]
-AMap Pure Home = type=http-response,pattern=^https://ai\.amap\.com/v1/ai_rec/home_qs(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/3dd0015c7b590b11bf2c672348928e71fc329c43/modules/AMap-Pure/amap-pure.js,requires-body=true,max-size=524288,timeout=5
+AMap Pure Home = type=http-response,pattern=^https://ai\.amap\.com/v1/ai_rec/home_qs(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/51783b02cbfff76f089da061f321a837ab99c1dd/modules/AMap-Pure/amap-pure.js,requires-body=true,max-size=524288,timeout=5
 
 AMap Pure Search Config = type=http-response,pattern=^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/01a7db86bb6dff8e34f1c23c3e933de00b2c6d47/modules/AMap-Pure/amap-search-config.js,requires-body=true,max-size=1048576,timeout=5
 
