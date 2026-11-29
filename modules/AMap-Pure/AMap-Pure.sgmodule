@@ -1,5 +1,5 @@
-#!name=AMap Pure v0.6.5-alpha
-#!desc=首页推荐、信息流、驾车路线推广及扫街榜悬浮按钮精简，保留正常地图和导航功能（实验版）。
+#!name=AMap Pure v0.6.6-alpha
+#!desc=首页金刚位租车/扫街榜、首页推荐、信息流、驾车路线推广及扫街榜悬浮按钮精简，保留正常地图和导航功能（实验版）。
 #!category=ADBlock
 
 [Script]
@@ -10,6 +10,8 @@ AMap Pure Search Config = type=http-response,pattern=^https://m5\.amap\.com/ws/s
 AMap Pure Map Assets = type=http-response,pattern=^https://m5\.amap\.com/ws/faas/amap-navigation/main-page-(?:assets|aiqs)(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/939f62a9875796f79b5ce780f0d0be7a18e2af53/modules/AMap-Pure/amap-map-assets.js,requires-body=true,max-size=524288,timeout=5
 
 AMap Pure Route Preview = type=http-response,pattern=^https://ai\.amap\.com/v1/ai_rec/nav_start(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/80a1f904dd8f6c43bcd4935be5dafe1797604e52/modules/AMap-Pure/amap-nav-start.js,requires-body=true,max-size=1048576,timeout=5
+
+AMap Pure Scene Recommend = type=http-response,pattern=^https://m5\.amap\.com/ws/shield/scene/recommend(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/3e937109fa96924ebed28d19430a882ecdeb65cb/modules/AMap-Pure/amap-scene-recommend.js,requires-body=true,max-size=524288,timeout=5
 
 [URL Rewrite]
 ^https://faas-image\.amap\.com/shaolin/images/saojiebang/texticon\.zip(?:\?|$) - reject
