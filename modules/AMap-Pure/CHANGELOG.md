@@ -2,6 +2,9 @@
 
 ## v0.6.1-alpha — 2026-11-29
 
+**19:14 首轮实机：** 登录状态冷启动，截图仍为运营快捷入口布局，两处角标存在，默认搜索框、空白信息流及无悬浮按钮保持正常。会话191347共7条；281752 的636项 AOCS 中仅 amap_basemap_config status=1，solutions_c3 status=2，新增开关未命中；281751 texticon.zip rejected=true、inBytes=0，合并版动画规则再次验证通过。关闭抓包，用户确认可以继续清洁安装测试；待首次完整配置下发确认新开关，再另开二次启动会话。
+
+
 - 根据用户新目标，优先研究恢复首次启动的基础快捷入口布局，而非仅删除运营角标。复查280544的636项配置，发现 `solutions_c3.c3.homepage_recommend_channels` 为 `{native:1,open:1}`；另有 `MaphomeOperateConfig.isMaphomeOperateByAjx=true`、`main_map_entry`、`redesign_quickservice.mid_offset=262` 等候选，具体作用均待验证。
 - 本次仅在完整下发 status=1 且 native/open 均为数字1时将 `c3.homepage_recommend_channels.open` 改为0；其他配置与原有五项搜索过滤、其余脚本及悬浮资源规则保持不变。真实配置组样本与构造对照共12项通过；整份真实响应运行与实机效果待验证。没有证据证明开关会恢复内置布局，也可能隐藏推荐入口而非回退布局。若增量响应未下发目标组，不判定规则失败；优先观察配置是否命中，不要求立即清洁安装。
 
