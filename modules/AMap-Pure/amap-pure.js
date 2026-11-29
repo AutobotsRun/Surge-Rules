@@ -1,4 +1,4 @@
-// AMap Pure v0.5.2-alpha — only known home_qs recommendation cards.
+// AMap Pure v0.5.4-alpha — only known home_qs recommendation cards.
 // No network calls, storage, or logging of response contents.
 function clean(body) {
   let removed = 0, changed = 0;
@@ -143,6 +143,40 @@ function hideContentCenterFeed(body) {
   return {out: blocks.join(''), removed};
 }
 
+function hideStargazingPromo(body) {
+  let removed = 0;
+  const blocks = body.split(/(\r?\n\r?\n)/);
+  for (let i = 0; i < blocks.length; i += 2) {
+    const lines = blocks[i].split(/\r?\n/);
+    if (lines.length !== 2 || lines[0] !== 'event: data' || !/^data:[ \t]*/.test(lines[1])) continue;
+    let e, meta;
+    try {
+      e = JSON.parse(lines[1].replace(/^data:[ \t]*/, ''));
+      meta = JSON.parse(decodeURIComponent(e.component.extra_info.meta_info));
+    } catch (_) { continue; }
+    const c = e?.component, d = c?.data, layout = d?.data;
+    const modules = layout?.modules, region = layout?.regions?.content;
+    const card = modules?.AiCardContainer_0, list = card?.data?.list;
+    if (e?.is_done !== false || c?.type !== 'container' || d?.type !== 'pmt' ||
+        d.sub_type !== 'double_feed' || d.module_type !== 'qs_feeds' ||
+        meta?.agent_name !== 'AI观星引导卡' || layout?.template !== 'aiPmtGenerate' ||
+        !Array.isArray(region) || !region.includes('AiCardContainer_0') ||
+        Object.keys(modules ?? {}).length !== 1 || card?.card_id !== 'WaterfallContainer' ||
+        !Array.isArray(list) || list.length !== 1 || list[0]?.card_id !== 'NestCard') continue;
+    const children = list[0].data?.props?.children;
+    if (!Array.isArray(children) || children.length !== 1) continue;
+    const child = children[0];
+    if (child?.log_param?.__agent_schema_name !== 'AI观星引导卡' ||
+        child.extra_info?.topic !== 'AI观星引导！' ||
+        child.data?.AiAtomButton_2c1757f8?.text !== '去观星' ||
+        child.data?.AiAtomText_116f582b?.text !== '抬头看看，今晚有哪些星座？') continue;
+    blocks[i] = '';
+    if (i + 1 < blocks.length) blocks[i + 1] = '';
+    removed++;
+  }
+  return {out: blocks.join(''), removed};
+}
+
 try {
   const body = $response.body;
   // Only touch a complete SSE response; fail open on partial/unknown content.
@@ -155,8 +189,9 @@ try {
     const t = cleanDestinationTaxi(p.out);
     const f = hideFeedTab(t.out);
     const c = hideContentCenterFeed(f.out);
-    console.log('[AMap Pure] removed=' + r.removed + ' events=' + r.changed + ' feedTabs=' + (f.removed + p.feedTabs) + ' pmt=' + p.removed + ' contentFeed=' + c.removed + ' destinationTaxi=' + t.removed);
-    $done(r.changed || f.removed || p.removed || c.removed || t.removed ? {body: c.out} : {});
+    const s = hideStargazingPromo(c.out);
+    console.log('[AMap Pure] removed=' + r.removed + ' events=' + r.changed + ' feedTabs=' + (f.removed + p.feedTabs) + ' pmt=' + p.removed + ' contentFeed=' + c.removed + ' destinationTaxi=' + t.removed + ' stargazing=' + s.removed);
+    $done(r.changed || f.removed || p.removed || c.removed || t.removed || s.removed ? {body: s.out} : {});
   }
 } catch (_) {
   console.log('[AMap Pure] pass: unexpected structure');
