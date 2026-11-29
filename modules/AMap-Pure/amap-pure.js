@@ -1,4 +1,4 @@
-// AMap Pure v0.1-alpha — only known home_qs recommendation cards.
+// AMap Pure v0.2-alpha — only known home_qs recommendation cards.
 // No network calls, storage, or logging of response contents.
 function clean(body) {
   let removed = 0, changed = 0;
@@ -22,6 +22,22 @@ function clean(body) {
   });
   return { out, removed, changed };
 }
+function hideFeedTab(body) {
+  let removed = 0;
+  const out = body.replace(/^data:[ \t]*([^\r\n]+)(?=\r?$)/gm, (line, json) => {
+    let event;
+    try { event = JSON.parse(json); } catch (_) { return line; }
+    const layout = event?.component?.data?.data;
+    const region = layout?.regions?.content;
+    // Experimental: only the observed home layout, never other region types.
+    if (!layout?.modules?.AiCardContainer_0 || !Array.isArray(region) || !region.includes('FeedTab')) return line;
+    layout.regions.content = region.filter(name => name !== 'FeedTab');
+    removed += region.length - layout.regions.content.length;
+    return 'data: ' + JSON.stringify(event);
+  });
+  return { out, removed };
+}
+
 try {
   const body = $response.body;
   // Only touch a complete SSE response; fail open on partial/unknown content.
@@ -30,8 +46,9 @@ try {
     $done({});
   } else {
     const r = clean(body);
-    console.log('[AMap Pure] removed=' + r.removed + ' events=' + r.changed);
-    $done(r.changed ? {body: r.out} : {});
+    const f = hideFeedTab(r.out);
+    console.log('[AMap Pure] removed=' + r.removed + ' events=' + r.changed + ' feedTabs=' + f.removed);
+    $done(r.changed || f.removed ? {body: f.out} : {});
   }
 } catch (_) {
   console.log('[AMap Pure] pass: unexpected structure');
