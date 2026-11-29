@@ -1,4 +1,4 @@
-// AMap Pure v0.2-alpha — only known home_qs recommendation cards.
+// AMap Pure v0.4-alpha — only known home_qs recommendation cards.
 // No network calls, storage, or logging of response contents.
 function clean(body) {
   let removed = 0, changed = 0;
@@ -9,6 +9,13 @@ function clean(body) {
     if (!Array.isArray(data?.list)) return line;
     const unwanted = c => ['hourlyWeather', 'tipsRanking'].includes(c?.extra_info?.cardName);
     const keep = data.list.filter(card => {
+      // Verified home coupon card; leave other taxi containers untouched.
+      if (card?.card_id === 'C2TaxiBizContainer' &&
+          card.data?.ruleType === 'biz_4833' &&
+          card.data?.functionType === 'biz_80001' &&
+          Array.isArray(card.data?.cardData?.dataList) &&
+          card.data.cardData.dataList.length === 1 &&
+          card.data.cardData.dataList[0]?.protocol?.cardInfo?.title === '打车惊喜优惠券') return false;
       const children = card?.data?.props?.children;
       if (card?.card_id !== 'NestCard' || !Array.isArray(children)) return true;
       const named = children.filter(c => typeof c?.extra_info?.cardName === 'string');
