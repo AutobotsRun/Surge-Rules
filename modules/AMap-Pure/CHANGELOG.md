@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.6.4-alpha — 2026-11-29
+
+- Diagnostic 02 实测会话203254共45条：m5-x成功解密38条（alc/collect 22、amapstream/upload 15、location/collection/autodata/stat 1），另AOCS 5、home_qs 3。抽查响应为上报成功，未见首页布局下发证据；不拦截m5-x。291223的636项仅amap_basemap_config更新；与290158对比248字段中只移除mine_tab_login_text及mine_tab_login_switch，无快捷入口变化。另两份历史ZIP目录794/738条均为H5资源，未见明确十宫格定义；未逐一解析所有文件。AOCS /26仅邀请活动相关。抓包关闭。
+- 限定下一轮单变量实验：portal_config.portal_use_new_quick_link 在status=1且值严格为数字1时改为0，其他635组、现有实验开关、三个其他脚本及动画规则不变。基于290158完整636组重建样本13项测试通过，保留版本、未知字段、status=2/3及错误响应。该字段可能为搜索或POI快捷链接，尚无直接证据关联首页十宫格，实机待验证。建议关闭临时诊断模块，清洁安装验证首次/前后台/二次启动及搜索功能；若无收益停止盲试开关，回收无效实验，另寻实际布局数据源。仅开发分支。
+
 ## v0.6.3-alpha — 2026-11-29
 
 **20:29 二次冷启动：** 会话202720共6条，290551 AOCS 636组均无status=1，redesign_ab/portal_config均status=2；290541 texticon.zip精确拒绝且0字节。截图确认运营布局、两处促销角标、圆角搜索框及三里屯太古里推荐词出现，无悬浮按钮及信息流。已确认redesign_new=0与前两项组合不足以维持基础布局。抓包关闭。复查290158全636项：portal_use_new_quick_link=1，但另有search_home_config中的QuickLink、isUseHybridQuickLink、isUseNewCapsuleQuickLink及poi_folder_modules中的quickLinksPortal，不能确定portal开关指首页十宫格，暂不修改。内存记录存在多条未解密m5-x.amap.com TLS连接，实际内容未知；独立QuickService Diagnostic 02仅在原六域基础上追加m5-x MITM，无拦截改写，主模块保持v0.6.3不变。先在现有安装上验证能否解密并确认用途；若异常关闭诊断模块，之后再决定是否清洁安装。后续清理未获实机收益的实验开关。
