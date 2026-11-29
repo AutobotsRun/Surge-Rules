@@ -2,6 +2,9 @@
 
 ## v0.5.5-alpha — 2026-11-29
 
+**18:51 二次冷启动：** 用户截图显示圆角首页、天坛推荐词、扫街榜悬浮及冬日礼复现；租车红包本次未显示，信息流仍空白，实时公交和天气限行正常。184744 会话在二次启动前结束，内存记录 279482 为 faas-image TLS 连接，117486 字节，不能确认实际 URL。此前 269773 的已知 texticon.zip（83836字节正文）确认为包含 data.json 和两张 PNG 的动画资源 ZIP。配置对象删除不足以防止复现；新增独立 Floating Icon Experiment 01 仅精确拒绝该 HTTPS ZIP（含可选查询参数），六项 URL 匹配对照通过，未修改主模块。缓存及备用资源可能导致无效；不宣称已修复，先不卸载重装，待实际命中验证。抓包关闭。
+
+
 **18:48 清洁安装首次启动：** 会话184744捕获278752 main-page-assets，响应 data 仅余 pull3，business_position 已移除；278829 main-page-aiqs 保留33个 mapBizList 条目，UserAssetsVirtualCard.bizData 保留 vernier/category_conf/category_conf_md5，newIcon 已移除。截图无扫街榜悬浮按钮，当前未见 texticon.zip 请求；未登录矩形搜索框出现“故宫”推荐词。首次启动配置过滤已确认，二次冷启动及登录后悬浮按钮是否复现待验证，保持抓包开启。
 
 
