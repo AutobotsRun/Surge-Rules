@@ -1,0 +1,6 @@
+#!name=AMap Pure Diagnostic 01
+#!desc=临时诊断：首页标签切换时捕获候选接口。仅附加指定MITM域名，无过滤或改写；测试结束后关闭。
+#!category=ADBlock
+
+[MITM]
+hostname = %APPEND% m5-x.amap.com, awaken.amap.com, c1.amap.com, mapdownload.autonavi.com, faas-image.amap.com, faas-image-er.amap.com, vassets.amap.com
