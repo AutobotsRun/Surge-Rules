@@ -2,6 +2,9 @@
 
 ## v0.6.5-alpha — 2026-11-29
 
+**21:31 Resource Diagnostic 首次启动：** 用户截图基础十宫格、矩形默认搜索框、无角标/悬浮/信息流。会话213101初查2条arch HTTPS成功解密，295613 `/acis/resource/diff/.../amap/17.3.0.262_17.3.1.102.zip` Content-Length 5548157，实际魔数AMAPAUTOBSDIFF40而非标准ZIP，疑客户端资源差分；295690 `/acis/resource/pkg/.../amap_bundle_loc_mini_olm_union_model_dyn_pack_64_1.1.0.1.pack` Content-Length 15529925，魔数AMAP，按名称疑定位模型。受工具输出限制仅检查各约196KB开头，未发现quickservice或普通ZIP目录，不声称已完整解析。无首页因果证据。不修改/拦截资源，保留诊断模块；关闭首次会话并开启独立前后台会话，仍只记录arch/c3，防止容量上限。主模块不变。
+
+
 **TCP候选复现实验第二阶段：** 用户完成联网前后台切换，294809之后读取38个唯一新增ID，三个指定IP均未复现；不能排除首次安装专用连接、IP轮换或内存记录淘汰。c3.amap.com 10条HTTPS合计14774907B，详细记录均有c3 SNI、发送约600–681B，接收8KB至6.58MB；可能是资源下载，未确认文件类型或首页关联。另m5-x 17条、地图瓦片6条、fp 3条、AOCS/bootevent 2条。已恢复原内存过滤。新增独立Resource Diagnostic，仅MITM arch.amap.com/c3.amap.com，不拒绝、不改写；后续清洁安装时仅抓这两域路径与资源元数据，若下载异常关闭诊断模块。主模块保持v0.6.5，无新增实验性开关。
 
 
