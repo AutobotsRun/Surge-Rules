@@ -2,6 +2,9 @@
 
 ## v0.6.2-alpha — 2026-11-29
 
+**20:02 首次联网专项：** 会话200113在启动约6秒内达到100条上限，主要重复家/公司图标及nest日志。截图为基础十宫格、默认矩形搜索框，无悬浮/角标/信息流。287113 promote/main-page/assets 返回成功空data，287115 shopping_mall/entrance/tips 返回data=null；mps scene解压后为未解析格式、lyrdata/rendermap为VMP4地图二进制。nest已解析样本仅语音、云地图、定位资源清单；performance/init、car/user/performance/rules、caini、search_business/middle_state/user gzip解压后JSON未见已知快捷入口文案。内存随后见 mapstudio-data.amap.com TLS、dispatcher TLS及运营动画/图标加载连接，尚未确认布局数据。抓包过滤不再包含整个m5及图片域，下一轮仅观察候选配置路径与未解码域名；先核对当前界面是否已在运行中切换，不改规则、不重装。
+
+
 **19:53–19:54 离线首次启动对照：** 用户清洁安装后连续两次飞行模式启动，截图均为内置基础十宫格及矩形默认搜索框、无角标/悬浮按钮；首次离线未申请网络权限。第三次恢复网络启动才请求网络权限，联网后截图先为基础布局，随后在同次运行中变为运营十宫格及两处角标，搜索框仍为矩形并出现国贸（地铁站）推荐词。支持运营布局启用依赖联网，且可在运行时替换，不证明完整布局必定由服务器下发。该阶段未启用磁盘抓包，内存记录 19:54:51 出现 mps.amap.com TLS 约29.9KB、m5-zb、main-page-aiqs、/ws/promote/main-page/assets、/ws/user/shopping_mall/entrance/tips，19:54:55 出现 info/center TLS，随后可见运营图标连接；尚无响应正文或因果证据。下轮优先在网络权限首次允许前开启独立窄范围抓包，重点 mps/info/center/m5-zb/m5 等候选，排除瓦片和离线大包，不新增过滤或重复无抓包的离线对照。
 
 
