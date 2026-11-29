@@ -1,4 +1,4 @@
-// AMap Pure v0.5-alpha — route preview recommendations, strictly scoped to nav_start.
+// AMap Pure v0.5.1-alpha — route preview recommendations, strictly scoped to nav_start.
 // Preserve parking, future travel time, unknown/mixed events, sequence values and terminal messages.
 function cleanNavStart(body) {
   if (typeof body !== 'string' || !/^event:\s*COMPLETE\s*$/m.test(body)) return {out:body,removed:0};
@@ -9,6 +9,7 @@ function cleanNavStart(body) {
     '终点附近优惠加油站推荐工具',
     '终点附近优选休闲娱乐好店推荐工具',
     '终点附近优选餐厅推荐工具',
+    '终点附近优选饮品甜品推荐工具',
     '代驾工具'
   ];
   let removed = 0;
