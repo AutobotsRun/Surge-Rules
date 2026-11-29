@@ -1,4 +1,4 @@
-// AMap Pure v0.6.1-alpha — experimental C3 home channels switch, retaining all previous search switches.
+// AMap Pure v0.6.2-alpha — experimental home operation framework switch, retaining previous switches.
 // Preserve versions, history, navigation and unrelated entries.
 function cleanSearchConfig(body) {
   if (typeof body !== 'string') return {body, changed: 0};
@@ -65,10 +65,26 @@ function cleanC3HomeChannels(body) {
   } catch (_) { return {body, changed:0}; }
 }
 
+function cleanHomeOperate(body) {
+  if (typeof body !== 'string') return {body, changed:0};
+  try {
+    const root = JSON.parse(body);
+    if (root?.result !== true) return {body, changed:0};
+    const entry = root?.data?.MaphomeOperateConfig;
+    if (entry?.status !== 1 || typeof entry.value !== 'string' || !entry.value) return {body, changed:0};
+    const cfg = JSON.parse(entry.value);
+    if (!cfg || typeof cfg !== 'object' || Array.isArray(cfg) || cfg.isMaphomeOperateByAjx !== true) return {body, changed:0};
+    cfg.isMaphomeOperateByAjx = false;
+    entry.value = JSON.stringify(cfg);
+    return {body:JSON.stringify(root), changed:1};
+  } catch (_) { return {body, changed:0}; }
+}
+
 try {
   const r = cleanSearchConfig($response.body);
   const c = cleanC3HintText(r.body);
   const h = cleanC3HomeChannels(c.body);
-  console.log('[AMap Pure] searchConfig switches=' + r.changed + ' c3Hint=' + c.changed + ' homeChannels=' + h.changed);
-  $done(r.changed || c.changed || h.changed ? {body: h.body} : {});
+  const m = cleanHomeOperate(h.body);
+  console.log('[AMap Pure] searchConfig switches=' + r.changed + ' c3Hint=' + c.changed + ' homeChannels=' + h.changed + ' homeOperate=' + m.changed);
+  $done(r.changed || c.changed || h.changed || m.changed ? {body: m.body} : {});
 } catch (_) { $done({}); }
