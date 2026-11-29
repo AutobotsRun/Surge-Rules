@@ -1,4 +1,4 @@
-// AMap Pure v0.5.3-alpha — experimental C3 hint switch, retaining previous search switches.
+// AMap Pure v0.6.1-alpha — experimental C3 home channels switch, retaining all previous search switches.
 // Preserve versions, history, navigation and unrelated entries.
 function cleanSearchConfig(body) {
   if (typeof body !== 'string') return {body, changed: 0};
@@ -47,9 +47,28 @@ function cleanC3HintText(body) {
   } catch (_) { return {body, changed:0}; }
 }
 
+function cleanC3HomeChannels(body) {
+  if (typeof body !== 'string') return {body, changed:0};
+  try {
+    const root = JSON.parse(body);
+    if (root?.result !== true) return {body, changed:0};
+    const entry = root?.data?.solutions_c3;
+    if (entry?.status !== 1 || typeof entry.value !== 'string' || !entry.value) return {body, changed:0};
+    const cfg = JSON.parse(entry.value);
+    if (!cfg || typeof cfg !== 'object' || Array.isArray(cfg)) return {body, changed:0};
+    const channel = cfg['c3.homepage_recommend_channels'];
+    if (!channel || typeof channel !== 'object' || Array.isArray(channel) ||
+        channel.native !== 1 || channel.open !== 1) return {body, changed:0};
+    channel.open = 0;
+    entry.value = JSON.stringify(cfg);
+    return {body:JSON.stringify(root), changed:1};
+  } catch (_) { return {body, changed:0}; }
+}
+
 try {
   const r = cleanSearchConfig($response.body);
   const c = cleanC3HintText(r.body);
-  console.log('[AMap Pure] searchConfig switches=' + r.changed + ' c3Hint=' + c.changed);
-  $done(r.changed || c.changed ? {body: c.body} : {});
+  const h = cleanC3HomeChannels(c.body);
+  console.log('[AMap Pure] searchConfig switches=' + r.changed + ' c3Hint=' + c.changed + ' homeChannels=' + h.changed);
+  $done(r.changed || c.changed || h.changed ? {body: h.body} : {});
 } catch (_) { $done({}); }
