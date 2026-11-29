@@ -1,5 +1,5 @@
-#!name=AMap Pure v0.5.5-alpha
-#!desc=首页推荐、信息流及驾车路线规划推广精简；保留停车、未来用时及正常导航功能（实验版）。
+#!name=AMap Pure v0.6.0-alpha
+#!desc=首页推荐、信息流、驾车路线推广及扫街榜悬浮按钮精简，保留正常地图和导航功能（实验版）。
 #!category=ADBlock
 
 [Script]
@@ -11,5 +11,8 @@ AMap Pure Map Assets = type=http-response,pattern=^https://m5\.amap\.com/ws/faas
 
 AMap Pure Route Preview = type=http-response,pattern=^https://ai\.amap\.com/v1/ai_rec/nav_start(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/80a1f904dd8f6c43bcd4935be5dafe1797604e52/modules/AMap-Pure/amap-nav-start.js,requires-body=true,max-size=1048576,timeout=5
 
+[URL Rewrite]
+^https://faas-image\.amap\.com/shaolin/images/saojiebang/texticon\.zip(?:\?|$) - reject
+
 [MITM]
-hostname = %APPEND% ai.amap.com, m5.amap.com
+hostname = %APPEND% ai.amap.com, m5.amap.com, faas-image.amap.com
