@@ -1,0 +1,6 @@
+#!name=AMap Pure Resource Diagnostic
+#!desc=临时识别动态资源下载路径；仅附加两个候选域名MITM，不拦截或改写。
+#!category=ADBlock
+
+[MITM]
+hostname = %APPEND% arch.amap.com, c3.amap.com
