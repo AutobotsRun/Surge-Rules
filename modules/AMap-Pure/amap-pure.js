@@ -1,4 +1,4 @@
-// AMap Pure v0.4-alpha — only known home_qs recommendation cards.
+// AMap Pure v0.4.1-alpha — only known home_qs recommendation cards.
 // No network calls, storage, or logging of response contents.
 function clean(body) {
   let removed = 0, changed = 0;
@@ -16,6 +16,16 @@ function clean(body) {
           Array.isArray(card.data?.cardData?.dataList) &&
           card.data.cardData.dataList.length === 1 &&
           card.data.cardData.dataList[0]?.protocol?.cardInfo?.title === '打车惊喜优惠券') return false;
+      // Verified driver-recruitment promotion from home_qs; preserve other taxi cards.
+      if (card?.card_id === 'C2TaxiBizContainer' &&
+          card.data?.ruleType === 'biz_5052' &&
+          card.data?.functionType === 'biz_80032' &&
+          Array.isArray(card.data?.cardData?.dataList) &&
+          card.data.cardData.dataList.length === 1 &&
+          card.data.cardData.dataList[0]?.biz?.title === '顺路接送乘客，出行更划算' &&
+          card.data.cardData.dataList[0]?.biz?.button?.text === '成为车主' &&
+          Array.isArray(card.data.cardData.dataList[0]?.biz?.tag) &&
+          card.data.cardData.dataList[0].biz.tag.some(t => t?.text === '首单奖30元')) return false;
       const children = card?.data?.props?.children;
       if (card?.card_id !== 'NestCard' || !Array.isArray(children)) return true;
       const named = children.filter(c => typeof c?.extra_info?.cardName === 'string');
