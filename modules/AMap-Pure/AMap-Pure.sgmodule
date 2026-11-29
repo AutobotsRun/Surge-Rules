@@ -1,5 +1,5 @@
-#!name=AMap Pure v0.4.5-alpha
-#!desc=天气、排行榜、搜索热词和已确认的首页打车优惠券、顺风车车主招募及接驾推广精简，实验性信息流与扫街榜过滤。
+#!name=AMap Pure v0.5-alpha
+#!desc=首页推荐、信息流及驾车路线规划推广精简；保留停车、未来用时及正常导航功能（实验版）。
 #!category=ADBlock
 
 [Script]
@@ -8,6 +8,8 @@ AMap Pure Home = type=http-response,pattern=^https://ai\.amap\.com/v1/ai_rec/hom
 AMap Pure Search Config = type=http-response,pattern=^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/9dada00ea0dcd5250d1328a047de7af115d0b0a9/modules/AMap-Pure/amap-search-config.js,requires-body=true,max-size=1048576,timeout=5
 
 AMap Pure Map Assets = type=http-response,pattern=^https://m5\.amap\.com/ws/faas/amap-navigation/main-page-(?:assets|aiqs)(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/bd1a9cc818f22455649a66154a981450505b7ae5/modules/AMap-Pure/amap-map-assets.js,requires-body=true,max-size=524288,timeout=5
+
+AMap Pure Route Preview = type=http-response,pattern=^https://ai\.amap\.com/v1/ai_rec/nav_start(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/92e0135388c86872df7cb794d8187910f5273695/modules/AMap-Pure/amap-nav-start.js,requires-body=true,max-size=1048576,timeout=5
 
 [MITM]
 hostname = %APPEND% ai.amap.com, m5.amap.com
