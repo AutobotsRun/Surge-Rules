@@ -1,9 +1,9 @@
-#!name=AMap Pure v0.4.4-alpha
+#!name=AMap Pure v0.4.5-alpha
 #!desc=天气、排行榜、搜索热词和已确认的首页打车优惠券、顺风车车主招募及接驾推广精简，实验性信息流与扫街榜过滤。
 #!category=ADBlock
 
 [Script]
-AMap Pure Home = type=http-response,pattern=^https://ai\.amap\.com/v1/ai_rec/home_qs(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/d3cdc736ea837991d34117426ff4cbeba503c0dd/modules/AMap-Pure/amap-pure.js,requires-body=true,max-size=524288,timeout=5
+AMap Pure Home = type=http-response,pattern=^https://ai\.amap\.com/v1/ai_rec/home_qs(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/ba6a553f9cf2c827f80928d4fdc02eb1e31cd4c2/modules/AMap-Pure/amap-pure.js,requires-body=true,max-size=524288,timeout=5
 
 AMap Pure Search Config = type=http-response,pattern=^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/9dada00ea0dcd5250d1328a047de7af115d0b0a9/modules/AMap-Pure/amap-search-config.js,requires-body=true,max-size=1048576,timeout=5
 
