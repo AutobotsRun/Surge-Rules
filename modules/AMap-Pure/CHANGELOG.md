@@ -2,6 +2,9 @@
 
 ## v0.5.5-alpha — 2026-11-29
 
+**18:48 清洁安装首次启动：** 会话184744捕获278752 main-page-assets，响应 data 仅余 pull3，business_position 已移除；278829 main-page-aiqs 保留33个 mapBizList 条目，UserAssetsVirtualCard.bizData 保留 vernier/category_conf/category_conf_md5，newIcon 已移除。截图无扫街榜悬浮按钮，当前未见 texticon.zip 请求；未登录矩形搜索框出现“故宫”推荐词。首次启动配置过滤已确认，二次冷启动及登录后悬浮按钮是否复现待验证，保持抓包开启。
+
+
 **18:45 首轮实机：** 登录状态下冷启动及标签切换后扫街榜悬浮按钮仍在，两个促销角标仍在；默认搜索框、无信息流、无观星卡表现正常。会话184418共6条，2条home_qs与4条AOCS，未出现 main-page-assets/main-page-aiqs 或动画下载请求，因此没有验证新版地图对象移除规则的实际命中，不判定规则失效。关闭抓包；下一步需触发地图配置重新下发，优先干净安装，注意账号/本地数据影响。
 
 
