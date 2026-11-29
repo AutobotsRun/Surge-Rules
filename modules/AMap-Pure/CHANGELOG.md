@@ -2,6 +2,9 @@
 
 ## v0.6.3-alpha — 2026-11-29
 
+**20:29 二次冷启动：** 会话202720共6条，290551 AOCS 636组均无status=1，redesign_ab/portal_config均status=2；290541 texticon.zip精确拒绝且0字节。截图确认运营布局、两处促销角标、圆角搜索框及三里屯太古里推荐词出现，无悬浮按钮及信息流。已确认redesign_new=0与前两项组合不足以维持基础布局。抓包关闭。复查290158全636项：portal_use_new_quick_link=1，但另有search_home_config中的QuickLink、isUseHybridQuickLink、isUseNewCapsuleQuickLink及poi_folder_modules中的quickLinksPortal，不能确定portal开关指首页十宫格，暂不修改。内存记录存在多条未解密m5-x.amap.com TLS连接，实际内容未知；独立QuickService Diagnostic 02仅在原六域基础上追加m5-x MITM，无拦截改写，主模块保持v0.6.3不变。先在现有安装上验证能否解密并确认用途；若异常关闭诊断模块，之后再决定是否清洁安装。后续清理未获实机收益的实验开关。
+
+
 **20:24 清洁安装首次启动：** 会话202411共7条，290158 完整AOCS提取636项确认 redesign_ab={redesign_new:0,ccard_nofaas:0}，AJX=false、C3 channels.open=0，portal_use_new_quick_link=1及liquid_glass_enable=1保留。截图首次启动已显示运营十宫格及两处角标，矩形默认搜索框、无悬浮按钮及信息流。此前清洁安装偶发同样表现，不能归因于redesign_new=0。新增规则确实命中，但未能阻止本次首次运行的布局切换；需二次冷启动判断是否延迟应用，暂不再改其他字段。关闭首次抓包并另开独立二次会话。
 
 
