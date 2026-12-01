@@ -2,6 +2,8 @@
 
 ## v0.6.7-alpha — 2026-12-01
 
+**21:27 安装后首次观察：** 实机仅启用 v0.6.7-alpha，v0.6.6 已关闭，HTTP 抓包仍关闭。请求425354明确由新版模块的 ai.amap.com MITM 条目解密并执行首页脚本。用户确认“空气清新的车”卡片消失；但本次日志为 removed=1、events=1、feedTabs=4、pmt=0、contentFeed=0、destinationTaxi=0、aiTaxiGuide=0、stargazing=1，新增 AI 叫车过滤未命中。改写输出无该文案及 taxiQS/PmtContainer，COMPLETE 保留。因此本轮只记录“界面未出现”，不能把消失归因于新增分支；离线实际样本回放结果不变，仍待该类卡片再次下发时确认真实命中。用户未单独反馈空白占位或其他功能回归，不标为已通过。此次仅补录证据，未修改规则。
+
 - 21:09 普通联网冷启动对照，全程未开启 HTTP 抓包：请求 424329 的日志明确由模块中的 ai.amap.com MITM 条目解密，并执行 AMap Pure Home；脚本日志为 removed=1、events=1、feedTabs=4、stargazing=1。m5.amap.com 同样由模块条目解密；本轮搜索配置实际修改 1 个开关。证实这次首页和搜索响应的改写不依赖抓包 MITM override，不能据此推断所有未来请求或未覆盖域名。
 - 本次截图的“我想要一辆空气清新的车 / 一句话定制你的专属座驾 / AI叫车”与同轮首页脚本输出 seq=6 完全对应：独立 c2_default/PmtContainer，C2TaxiBizContainer，ruleType=biz_4392、functionType=biz_80011，单条 dataList，protocol.cardType=80011、templateId=1175、queryAction=focus_input、actionType 字符串6和空 actionUrl。它与历史未证实的 biz_4481/biz_80052 候选不同。
 - 仅新增这一已验证文案及结构的精确匹配，删除目标 PmtContainer 及其布局引用；保留整个事件、根级字段、seq、COMPLETE、FeedTab 和其他布局引用。标题、动作、场景、业务号或结构变化即放行；混合模块或多条 dataList 不处理。正常主动打车、订单及搜索接口没有新增规则。
