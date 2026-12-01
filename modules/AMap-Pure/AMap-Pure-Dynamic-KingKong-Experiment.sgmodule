@@ -1,0 +1,20 @@
+#!name=AMap Pure Dynamic KingKong Experiment 02
+#!desc=基于排序实验01，仅增加amap_basemap_config.isDynamicKingKong 1→0，保留其余规则；实机待验证。
+#!category=ADBlock
+
+[Script]
+AMap Pure Home = type=http-response,pattern=^https://ai\.amap\.com/v1/ai_rec/home_qs(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/9f7d38244304f276288e1523483c601063fb316f/modules/AMap-Pure/amap-pure.js,requires-body=true,max-size=524288,timeout=5
+
+AMap Pure Search Config = type=http-response,pattern=^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/bfa10998eeb0bd585288998377d902a678a585c2/modules/AMap-Pure/amap-dynamic-kingkong-experiment.js,requires-body=true,max-size=1048576,timeout=5
+
+AMap Pure Map Assets = type=http-response,pattern=^https://m5\.amap\.com/ws/faas/amap-navigation/main-page-(?:assets|aiqs)(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/939f62a9875796f79b5ce780f0d0be7a18e2af53/modules/AMap-Pure/amap-map-assets.js,requires-body=true,max-size=524288,timeout=5
+
+AMap Pure Route Preview = type=http-response,pattern=^https://ai\.amap\.com/v1/ai_rec/nav_start(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/80a1f904dd8f6c43bcd4935be5dafe1797604e52/modules/AMap-Pure/amap-nav-start.js,requires-body=true,max-size=1048576,timeout=5
+
+AMap Pure Scene Recommend = type=http-response,pattern=^https://m5\.amap\.com/ws/shield/scene/recommend(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/a78d59341f36dc1fdca9085a5b6b6a96812ce8ba/modules/AMap-Pure/amap-toolbox-order-experiment.js,requires-body=true,max-size=524288,timeout=5
+
+[URL Rewrite]
+^https://faas-image\.amap\.com/shaolin/images/saojiebang/texticon\.zip(?:\?|$) - reject
+
+[MITM]
+hostname = %APPEND% ai.amap.com, m5.amap.com, faas-image.amap.com
