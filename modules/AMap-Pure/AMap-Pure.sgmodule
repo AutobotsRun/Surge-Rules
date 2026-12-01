@@ -1,9 +1,9 @@
-#!name=AMap Pure v0.6.6-alpha
-#!desc=首页金刚位租车/扫街榜、首页推荐、信息流、驾车路线推广及扫街榜悬浮按钮精简，保留正常地图和导航功能（实验版）。
+#!name=AMap Pure v0.6.7-alpha
+#!desc=在v0.6.6基础上新增已验证的首页AI叫车推广卡过滤；运营宫格恢复问题仍待解决（实验版）。
 #!category=ADBlock
 
 [Script]
-AMap Pure Home = type=http-response,pattern=^https://ai\.amap\.com/v1/ai_rec/home_qs(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/51783b02cbfff76f089da061f321a837ab99c1dd/modules/AMap-Pure/amap-pure.js,requires-body=true,max-size=524288,timeout=5
+AMap Pure Home = type=http-response,pattern=^https://ai\.amap\.com/v1/ai_rec/home_qs(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/9f7d38244304f276288e1523483c601063fb316f/modules/AMap-Pure/amap-pure.js,requires-body=true,max-size=524288,timeout=5
 
 AMap Pure Search Config = type=http-response,pattern=^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/01a7db86bb6dff8e34f1c23c3e933de00b2c6d47/modules/AMap-Pure/amap-search-config.js,requires-body=true,max-size=1048576,timeout=5
 
