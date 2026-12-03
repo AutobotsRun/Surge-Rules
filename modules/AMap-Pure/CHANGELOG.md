@@ -2,6 +2,8 @@
 
 ## 路线规划与个人中心 — 2026-12-03
 
+**个人中心单开关实验01：** 会话184335最终9条请求，清理缓存及冷启动后仍无usr-profile-fc；两份AOCS 57534/57721均为639组无更新，amap_basemap_config status=2。选择仅将已验证真实字段2026_new_usercenter从数字1改为0，保留new_mine_switch及其他字段、版本、已验证ODQS脚本和原去广告规则；仅成功响应且目标配置status=1时生效，增量及异常响应放行。以53979真实完整AOCS正文测试13项通过，Surge JS引擎回放验证精准差异及幂等。独立开发分支模块，不覆盖原版本、不上传抓包内容。尚未实机验证；现有缓存未必触发全量下发，因此安装后先观察一次冷启动及抓包，不以未命中判失败；需要时再清洁重装，先保护个人数据、离线地图。当前手机仍启用原ODQS实验，未远程切换。
+
 **个人中心配置定位：** 复查17:47的全量配置更新（会话174658、请求53979，amap_basemap_config status=1、版本C92C18CA8926E52E867CD581135FCFE3），发现usercenter_performance_optimization.home_api_url明确为/ws/faas/amap-navigation/usr-profile-fc/homeV2；cacheCards包含UserCenterNearbyCard、UserCenterGrowthInteractiveCard、UserCenterRightCard、UserCenterInteractCard、UserCenterGrowthTaskCard、UserCenterMemberVideoCard，timeout=604800000（若单位为毫秒则7天，实际缓存行为待证实）。同次配置另有2026_new_usercenter=1、new_mine_switch=1及usercenter_lottery_switch=1，尚未改写。8个历史专项会话均无usr-profile-fc实际请求。用户确认隐私设置全部关闭后猜你喜欢仍显示。下一步只尝试高德自身的缓存清理及窄范围业务抓包，避免清除离线地图/账号数据，未确认homeV2是否承载完整个人中心或瀑布流，不盲目屏蔽该接口。
 
 **ODQS 实机界面复核（18:14）：** 用户截图确认路线规划 AI 面板仍显示路线选择、目的地停车及充电信息、路况与未来用时、出行须知、交通指南、沿途服务区；截图所示末尾未见餐饮、饮品、购物推荐及满意度反馈。18:14:21 第一个响应放行，18:14:22 第二个响应实际改写（6284字符、保留seq1–7、18–19及COMPLETE），与18:12实机结果一致。用户确认过滤效果。末尾仍有灰色加载占位，是否自行消失、实际导航过程及其他目的地兼容性尚未验证；不据此认定占位成因或所有页面均已清理。当前仅启用Route ODQS Experiment 01，抓包关闭，暂不改动原有脚本或正式v0.6.7。
