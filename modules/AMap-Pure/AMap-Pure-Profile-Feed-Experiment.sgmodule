@@ -1,0 +1,24 @@
+#!name=AMap Pure Profile Feed Experiment 01
+#!desc=基于ODQS验证版，仅过滤个人中心已确认的空ContentCenterFeedCard标记；不再修改个人中心开关，实机待验证。
+#!category=ADBlock
+
+[Script]
+AMap Pure Home = type=http-response,pattern=^https://ai\.amap\.com/v1/ai_rec/home_qs(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/9f7d38244304f276288e1523483c601063fb316f/modules/AMap-Pure/amap-pure.js,requires-body=true,max-size=524288,timeout=5
+
+AMap Pure Search Config = type=http-response,pattern=^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/01a7db86bb6dff8e34f1c23c3e933de00b2c6d47/modules/AMap-Pure/amap-search-config.js,requires-body=true,max-size=1048576,timeout=5
+
+AMap Pure Map Assets = type=http-response,pattern=^https://m5\.amap\.com/ws/faas/amap-navigation/main-page-(?:assets|aiqs)(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/939f62a9875796f79b5ce780f0d0be7a18e2af53/modules/AMap-Pure/amap-map-assets.js,requires-body=true,max-size=524288,timeout=5
+
+AMap Pure Route Preview = type=http-response,pattern=^https://ai\.amap\.com/v1/ai_rec/nav_start(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/80a1f904dd8f6c43bcd4935be5dafe1797604e52/modules/AMap-Pure/amap-nav-start.js,requires-body=true,max-size=1048576,timeout=5
+
+AMap Pure Scene Recommend = type=http-response,pattern=^https://m5\.amap\.com/ws/shield/scene/recommend(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/3e937109fa96924ebed28d19430a882ecdeb65cb/modules/AMap-Pure/amap-scene-recommend.js,requires-body=true,max-size=524288,timeout=5
+
+AMap Pure ODQS = type=http-response,pattern=^https://ai\.amap\.com/v2/drive_ai_rec/odqs(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/a4bc59effb4a5cab00041f245834f47cf819fe27/modules/AMap-Pure/amap-odqs-experiment.js,requires-body=true,max-size=1048576,timeout=5
+
+AMap Pure Profile Feed = type=http-response,pattern=^https://m5\.amap\.com/ws/shield/dsp/profile/index/nodefaasv3(?:\?|$),script-path=https://raw.githubusercontent.com/AutobotsRun/Surge-Rules/74ebeb805bee435ba41a28493c2e2e4e91b977e0/modules/AMap-Pure/amap-profile-feed-experiment.js,requires-body=true,max-size=524288,timeout=5
+
+[URL Rewrite]
+^https://faas-image\.amap\.com/shaolin/images/saojiebang/texticon\.zip(?:\?|$) - reject
+
+[MITM]
+hostname = %APPEND% ai.amap.com, m5.amap.com, faas-image.amap.com
