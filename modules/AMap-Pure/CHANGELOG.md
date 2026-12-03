@@ -2,6 +2,8 @@
 
 ## 路线规划与个人中心 — 2026-12-03
 
+**个人中心实验01重装首启（18:57）：** 原测试机仍仅启用UserCenter Experiment 01，实际会话185704请求58680全量AOCS，脚本执行并改写；读取保存响应确认amap_basemap_config status=1、版本4EB60B52AA0BFE6E322D2587E42C83F4、2026_new_usercenter=0、new_mine_switch=1、home_api_url仍为/usr-profile-fc/homeV2对应完整路径。用户照片为未登录个人中心，语音包、车标、借钱、活动推广和猜你喜欢均存在。首次启动未见预期改善，尚未验证冷启动后是否采用配置；不归因于账号变化或单凭响应值判定客户端已生效。下一步保持实验模块，彻底退出后重新打开再观察，不叠加开关。
+
 **个人中心单开关实验01：** 会话184335最终9条请求，清理缓存及冷启动后仍无usr-profile-fc；两份AOCS 57534/57721均为639组无更新，amap_basemap_config status=2。选择仅将已验证真实字段2026_new_usercenter从数字1改为0，保留new_mine_switch及其他字段、版本、已验证ODQS脚本和原去广告规则；仅成功响应且目标配置status=1时生效，增量及异常响应放行。以53979真实完整AOCS正文测试13项通过，Surge JS引擎回放验证精准差异及幂等。独立开发分支模块，不覆盖原版本、不上传抓包内容。尚未实机验证；现有缓存未必触发全量下发，因此安装后先观察一次冷启动及抓包，不以未命中判失败；需要时再清洁重装，先保护个人数据、离线地图。当前手机仍启用原ODQS实验，未远程切换。
 
 **个人中心配置定位：** 复查17:47的全量配置更新（会话174658、请求53979，amap_basemap_config status=1、版本C92C18CA8926E52E867CD581135FCFE3），发现usercenter_performance_optimization.home_api_url明确为/ws/faas/amap-navigation/usr-profile-fc/homeV2；cacheCards包含UserCenterNearbyCard、UserCenterGrowthInteractiveCard、UserCenterRightCard、UserCenterInteractCard、UserCenterGrowthTaskCard、UserCenterMemberVideoCard，timeout=604800000（若单位为毫秒则7天，实际缓存行为待证实）。同次配置另有2026_new_usercenter=1、new_mine_switch=1及usercenter_lottery_switch=1，尚未改写。8个历史专项会话均无usr-profile-fc实际请求。用户确认隐私设置全部关闭后猜你喜欢仍显示。下一步只尝试高德自身的缓存清理及窄范围业务抓包，避免清除离线地图/账号数据，未确认homeV2是否承载完整个人中心或瀑布流，不盲目屏蔽该接口。
