@@ -2,6 +2,8 @@
 
 ## 路线规划与个人中心 — 2026-12-03
 
+**个人中心配置定位：** 复查17:47的全量配置更新（会话174658、请求53979，amap_basemap_config status=1、版本C92C18CA8926E52E867CD581135FCFE3），发现usercenter_performance_optimization.home_api_url明确为/ws/faas/amap-navigation/usr-profile-fc/homeV2；cacheCards包含UserCenterNearbyCard、UserCenterGrowthInteractiveCard、UserCenterRightCard、UserCenterInteractCard、UserCenterGrowthTaskCard、UserCenterMemberVideoCard，timeout=604800000（若单位为毫秒则7天，实际缓存行为待证实）。同次配置另有2026_new_usercenter=1、new_mine_switch=1及usercenter_lottery_switch=1，尚未改写。8个历史专项会话均无usr-profile-fc实际请求。用户确认隐私设置全部关闭后猜你喜欢仍显示。下一步只尝试高德自身的缓存清理及窄范围业务抓包，避免清除离线地图/账号数据，未确认homeV2是否承载完整个人中心或瀑布流，不盲目屏蔽该接口。
+
 **ODQS 实机界面复核（18:14）：** 用户截图确认路线规划 AI 面板仍显示路线选择、目的地停车及充电信息、路况与未来用时、出行须知、交通指南、沿途服务区；截图所示末尾未见餐饮、饮品、购物推荐及满意度反馈。18:14:21 第一个响应放行，18:14:22 第二个响应实际改写（6284字符、保留seq1–7、18–19及COMPLETE），与18:12实机结果一致。用户确认过滤效果。末尾仍有灰色加载占位，是否自行消失、实际导航过程及其他目的地兼容性尚未验证；不据此认定占位成因或所有页面均已清理。当前仅启用Route ODQS Experiment 01，抓包关闭，暂不改动原有脚本或正式v0.6.7。
 
 **ODQS 实机首轮（18:12）：** 原测试机仅启用Route ODQS Experiment 01；实际请求55880、55882均命中新脚本。55880脚本返回空对象（放行），55882日志返回改写正文，保留seq1–7、18–19及COMPLETE，出行须知、交通指南、沿途服务区仍在，seq8–17四组推荐/反馈不在输出。用户报告未观察到界面模块消失，故仅确认实际响应层改写，不确认UI效果；可能观察的并非路线规划AI内容区域，或有缓存/其他渲染来源。下一步先核对该区域截图，不修改规则。
