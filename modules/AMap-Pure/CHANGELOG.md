@@ -2,6 +2,8 @@
 
 ## 路线规划与个人中心 — 2026-12-03
 
+**个人中心信息流独立实验01：** 单开关实验02的冷启动仅增量AOCS，重装首启会话191406未记录目标完整配置，无法判断new_mine_switch实际改写或效果；用户报告首次打开即有猜你喜欢。意外捕获60512，/ws/shield/dsp/profile/index/nodefaasv3，HTTP JSON gzip正文9232字节。解压确认code="1"、result="true"、data.cardList五项：MineNewVirtualAssetCardV3、MineNewBEntranceCardV4、PopularActivitiesCardV5、ContentCenterFeedCard、PopularActivitiesCard。目标dataKey/dataType均为ContentCenterFeedCard，localCache=true、pageNo=1、content={}，只表明该卡片标记存在，不表明完整信息流数据源已找到。新模块基于已验证ODQS版本，撤去两项个人中心开关实验，新增单一精确响应规则；仅成功响应、唯一匹配且符合真实空标记结构时移除该项，保留其他四项及根对象其他内容，未知/混合/重复/异常形态放行。实际解压样本及15项检查、Surge JavaScript回放通过，卡片5→4，结构精确差异及幂等验证通过。尚未验证实机gzip响应脚本执行、UI、前后台/锁屏/冷启动、登录和长期持久性。当前未远程切换模块，不覆盖正式版本，不上传原始响应或个人数据。若无新接口响应则不得判定失败；先不重装，不清除其他卡片。
+
 **个人中心实验01登录后冷启动复发（19:06）：** 用户报告猜你喜欢重新出现。实际请求59645（19:06:00）AOCS更新了amap_basemap_config，日志中的改写后响应确认status=1、版本C92C18CA8926E52E867CD581135FCFE3、2026_new_usercenter=0、new_mine_switch=1。首启和登录后冷启动均确认该字段被正确改写，但仍出现推荐信息流，故实验01不能稳定清理个人中心，不将此前短时消失归因于该字段。保留已验证ODQS，准备独立实验02只修改new_mine_switch，不继续叠加其他配置字段；客户端缓存仍需实际确认。
 
 **个人中心实验01登录复核（19:04）：** 用户完成首次重新登录，截图确认「猜你喜欢」标题和瀑布流未出现；足迹数据、语音包、车标、订单、收藏、钱包、车辆服务及设置入口仍可见，达人任务、好友动态、活动推广、借钱入口仍存在。此前未登录冷启动及联网切换前后台两次亦未见信息流。当前仅启用UserCenter Experiment 01，ODQS过滤保留，抓包关闭；近期记录未见usr-profile-fc。阶段性视觉验证通过，尚未确认单开关因果关系、登录后冷启动及长期持续性，功能入口可见不等于逐一功能测试通过。下一步保持现状，登录后再冷启动一次并观察；暂不修改其他开关。
