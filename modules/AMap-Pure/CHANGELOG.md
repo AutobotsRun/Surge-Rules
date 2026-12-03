@@ -2,6 +2,8 @@
 
 ## 路线规划与个人中心 — 2026-12-03
 
+**个人中心信息流实机复发（19:23后）：** 用户确认未切后台、未登录，仅切换一次首页再进入个人中心即恢复猜你喜欢。会话192314最终5条请求，其中只有一次nodefaasv3（62784），实际脚本删除ContentCenterFeedCard后四个其他卡片仍在；未发现第二次nodefaasv3或usr-profile-fc请求。该结果否定仅过滤已知标记即可持续清理信息流的假设，不能确定是客户端内置逻辑、本地缓存、首页数据还是未纳入抓包的其他接口所致。停止本轮实验，抓包关闭，原股票专项过滤恢复。已恢复并确认独立ODQS模块启用，个人中心实验停用。保留实验源码供后续复盘，不扩大拦截、不再要求重复重装。
+
 **个人中心信息流实机首验（19:23）：** 仅启用Profile Feed Experiment 01，专项会话192314实际请求62784命中nodefaasv3；日志确认脚本执行、返回改写正文，保存响应为identity JSON，code="1"、result="true"，仅剩MineNewVirtualAssetCardV3、MineNewBEntranceCardV4、PopularActivitiesCardV5、PopularActivitiesCard，ContentCenterFeedCard不存在。用户报告个人中心未显示猜你喜欢。首轮响应及视觉验证通过，但不认定持久性或完整信息流来源已解决；下一步保持未登录状态，联网切换前后台、锁屏解锁，观察是否恢复。不叠加其他规则，不上传响应正文。
 
 **个人中心信息流独立实验01：** 单开关实验02的冷启动仅增量AOCS，重装首启会话191406未记录目标完整配置，无法判断new_mine_switch实际改写或效果；用户报告首次打开即有猜你喜欢。意外捕获60512，/ws/shield/dsp/profile/index/nodefaasv3，HTTP JSON gzip正文9232字节。解压确认code="1"、result="true"、data.cardList五项：MineNewVirtualAssetCardV3、MineNewBEntranceCardV4、PopularActivitiesCardV5、ContentCenterFeedCard、PopularActivitiesCard。目标dataKey/dataType均为ContentCenterFeedCard，localCache=true、pageNo=1、content={}，只表明该卡片标记存在，不表明完整信息流数据源已找到。新模块基于已验证ODQS版本，撤去两项个人中心开关实验，新增单一精确响应规则；仅成功响应、唯一匹配且符合真实空标记结构时移除该项，保留其他四项及根对象其他内容，未知/混合/重复/异常形态放行。实际解压样本及15项检查、Surge JavaScript回放通过，卡片5→4，结构精确差异及幂等验证通过。尚未验证实机gzip响应脚本执行、UI、前后台/锁屏/冷启动、登录和长期持久性。当前未远程切换模块，不覆盖正式版本，不上传原始响应或个人数据。若无新接口响应则不得判定失败；先不重装，不清除其他卡片。
