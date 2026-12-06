@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Reproduce reviewed GPL-2.0 service RULE-SET files from audited snapshots.
 
-Only a provenance header is added. Matching predicates, order, complex rules,
-IP ranges, process/user-agent expressions, and case are preserved byte-for-byte.
+A provenance header and explicitly reviewed local changes are applied. All other
+matching predicates, order, complex rules, IP ranges, process/user-agent
+expressions, and case are preserved byte-for-byte.
 --check is offline/read-only; --write builds candidates only for GitHub review.
 """
 import argparse
@@ -20,6 +21,10 @@ KNOWN_NAMES = {"Google", "YouTube", "Apple", "OpenAI", "Telegram", "Netflix", "S
 LOCAL_EXCLUSIONS = {
     # Preserve the upstream snapshot; omit this reviewed broad match only from output.
     "China_All": ("DOMAIN-SUFFIX,windows.net",),
+}
+LOCAL_ADDITIONS = {
+    # Reviewed Baidu Netdisk download CDN; preserve the upstream snapshot.
+    "China_All": ("DOMAIN-SUFFIX,antpcdn.com",),
 }
 RULE_TYPES = {
     "DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD",
@@ -139,6 +144,11 @@ def build_outputs(root=ROOT):
             if exclusions else
             f"# Local change {provenance_date}: added this provenance header; rule predicates unchanged.\n"
         )
+        additions = LOCAL_ADDITIONS.get(name, ())
+        if additions:
+            local_change_note += (
+                f"# Local change 2026-12-06: ensure reviewed predicate(s) {', '.join(additions)} in generated output; upstream snapshot retained unchanged.\n"
+            )
         header = (
             "# GENERATED managed rule-set; do not edit directly.\n"
             "# Derived from blackmatrix7/ios_rule_script (GPL-2.0).\n"
@@ -156,6 +166,11 @@ def build_outputs(root=ROOT):
             )
         else:
             generated_data = data
+        missing_additions = [predicate for predicate in additions if predicate not in active]
+        if missing_additions:
+            if not generated_data.endswith(b"\n"):
+                generated_data += b"\n"
+            generated_data += ("\n".join(missing_additions) + "\n").encode("utf-8")
         outputs[published] = header.encode("utf-8") + generated_data
     if names != KNOWN_NAMES:
         raise ValueError("Managed-services catalog is incomplete")
