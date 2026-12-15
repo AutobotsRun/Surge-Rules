@@ -104,17 +104,19 @@ class ManagedServicesTests(unittest.TestCase):
         self.assertEqual(len(source_rows), state["blackmatrix7-china_all"]["lines"])
         self.assertIn("DOMAIN-SUFFIX,windows.net", source_rows)
         expected = [r for r in source_rows if r != "DOMAIN-SUFFIX,windows.net"]
-        if "DOMAIN-SUFFIX,antpcdn.com" not in expected:
-            expected.append("DOMAIN-SUFFIX,antpcdn.com")
+        for predicate in ("DOMAIN-SUFFIX,antpcdn.com", "DOMAIN-SUFFIX,114yygh.com"):
+            if predicate not in expected:
+                expected.append(predicate)
         self.assertEqual(generated_rows, expected)
         self.assertEqual(generated_rows.count("DOMAIN-SUFFIX,antpcdn.com"), 1)
+        self.assertEqual(generated_rows.count("DOMAIN-SUFFIX,114yygh.com"), 1)
         self.assertNotIn("DOMAIN-SUFFIX,windows.net", generated_rows)
         self.assertIn("DOMAIN-SUFFIX,windows.com", generated_rows)
         self.assertIn("DOMAIN-SUFFIX,windowsupdate.com", generated_rows)
 
     def test_china_addition_is_deduplicated_if_upstream_adds_it(self):
         path = self.root / "upstream/blackmatrix7/China_All.list"
-        raw = path.read_bytes() + b"DOMAIN-SUFFIX,antpcdn.com\n"
+        raw = path.read_bytes() + b"DOMAIN-SUFFIX,antpcdn.com\nDOMAIN-SUFFIX,114yygh.com\n"
         path.write_bytes(raw)
         rec = next(r for r in self.state["sources"] if r["id"] == "blackmatrix7-china_all")
         rec["sha256"] = hashlib.sha256(raw).hexdigest()
@@ -122,6 +124,7 @@ class ManagedServicesTests(unittest.TestCase):
         self.save()
         rows = mod.source_rules(mod.build_outputs(self.root)["rules/China_All.list"], "China_All")
         self.assertEqual(rows.count("DOMAIN-SUFFIX,antpcdn.com"), 1)
+        self.assertEqual(rows.count("DOMAIN-SUFFIX,114yygh.com"), 1)
 
     def test_rejects_tampered_snapshot(self):
         path = self.root / "upstream/blackmatrix7/Google.list"
