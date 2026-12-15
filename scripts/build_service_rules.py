@@ -24,7 +24,11 @@ LOCAL_EXCLUSIONS = {
 }
 LOCAL_ADDITIONS = {
     # Reviewed Baidu Netdisk download CDN; preserve the upstream snapshot.
-    "China_All": ("DOMAIN-SUFFIX,antpcdn.com",),
+    "China_All": ("DOMAIN-SUFFIX,antpcdn.com", "DOMAIN-SUFFIX,114yygh.com"),
+}
+LOCAL_ADDITION_DATES = {
+    "DOMAIN-SUFFIX,antpcdn.com": "2026-12-06",
+    "DOMAIN-SUFFIX,114yygh.com": "2026-12-15",
 }
 RULE_TYPES = {
     "DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-WILDCARD",
@@ -145,9 +149,9 @@ def build_outputs(root=ROOT):
             f"# Local change {provenance_date}: added this provenance header; rule predicates unchanged.\n"
         )
         additions = LOCAL_ADDITIONS.get(name, ())
-        if additions:
+        for predicate in additions:
             local_change_note += (
-                f"# Local change 2026-12-06: ensure reviewed predicate(s) {', '.join(additions)} in generated output; upstream snapshot retained unchanged.\n"
+                f"# Local change {LOCAL_ADDITION_DATES[predicate]}: ensure reviewed predicate(s) {predicate} in generated output; upstream snapshot retained unchanged.\n"
             )
         header = (
             "# GENERATED managed rule-set; do not edit directly.\n"
