@@ -23,13 +23,14 @@ LOCAL_EXCLUSIONS = {
     "China_All": ("DOMAIN-SUFFIX,windows.net",),
 }
 LOCAL_ADDITIONS = {
-    # Reviewed ChatGPT Sites suffix; preserve the upstream snapshot.
-    "OpenAI": ("DOMAIN-SUFFIX,chatgpt.site",),
+    # Reviewed site suffix and exact hostname; preserve the upstream snapshot.
+    "OpenAI": ("DOMAIN-SUFFIX,chatgpt.site", "DOMAIN,drive.iche.us"),
     # Reviewed Baidu Netdisk download CDN; preserve the upstream snapshot.
     "China_All": ("DOMAIN-SUFFIX,antpcdn.com", "DOMAIN-SUFFIX,114yygh.com"),
 }
 LOCAL_ADDITION_DATES = {
     "DOMAIN-SUFFIX,chatgpt.site": "2026-12-20",
+    "DOMAIN,drive.iche.us": "2026-12-20",
     "DOMAIN-SUFFIX,antpcdn.com": "2026-12-06",
     "DOMAIN-SUFFIX,114yygh.com": "2026-12-15",
 }
