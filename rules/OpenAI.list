@@ -3,6 +3,7 @@
 # Original: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/OpenAI/OpenAI.list
 # License text: sources/blackmatrix7/LICENSE
 # Local change 2026-11-23: added this provenance header; rule predicates unchanged.
+# Local change 2026-12-20: ensure reviewed predicate(s) DOMAIN-SUFFIX,chatgpt.site in generated output; upstream snapshot retained unchanged.
 # Matching policy is assigned by the calling Surge RULE-SET.
 
 # NAME: OpenAI
@@ -50,3 +51,4 @@ DOMAIN-KEYWORD,openai
 IP-CIDR,24.199.123.28/32,no-resolve
 IP-CIDR,64.23.132.171/32,no-resolve
 IP-ASN,20473,no-resolve
+DOMAIN-SUFFIX,chatgpt.site
