@@ -95,26 +95,30 @@ class ManagedServicesTests(unittest.TestCase):
                 self.assertEqual(len(mod.source_rules(raw, name)), count)
                 self.assertTrue(outputs[f"rules/{name}.list"].endswith(raw))
 
-    def test_openai_mirror_applies_only_reviewed_sites_suffix(self):
+    def test_openai_mirror_applies_only_reviewed_predicates(self):
         raw = (mod.ROOT / "upstream/blackmatrix7/OpenAI.list").read_bytes()
         original = mod.source_rules(raw, "OpenAI")
         rows = mod.source_rules(mod.build_outputs(mod.ROOT)["rules/OpenAI.list"], "OpenAI generated")
-        predicate = "DOMAIN-SUFFIX,chatgpt.site"
-        expected = original if predicate in original else original + [predicate]
-        self.assertEqual(rows, expected)
-        self.assertEqual(rows.count(predicate), 1)
+        additions = ("DOMAIN-SUFFIX,chatgpt.site", "DOMAIN,drive.iche.us")
+        self.assertEqual(rows, original + [rule for rule in additions if rule not in original])
+        for rule in additions:
+            self.assertEqual(rows.count(rule), 1)
 
-    def test_openai_sites_suffix_is_deduplicated_if_upstream_adds_it(self):
+    def test_openai_additions_deduplicated_independently(self):
         path = self.root / "upstream/blackmatrix7/OpenAI.list"
-        raw = path.read_bytes() + b"DOMAIN-SUFFIX,chatgpt.site\n"
-        path.write_bytes(raw)
+        base = path.read_bytes()
         record = next(r for r in self.state["sources"] if r["id"] == "blackmatrix7-openai")
-        record["sha256"] = hashlib.sha256(raw).hexdigest()
-        record["bytes"], record["lines"] = len(raw), len(raw.splitlines())
-        self.save()
-        rows = mod.source_rules(mod.build_outputs(self.root)["rules/OpenAI.list"], "OpenAI")
-        self.assertEqual(rows, mod.source_rules(raw, "OpenAI upstream"))
-        self.assertEqual(rows.count("DOMAIN-SUFFIX,chatgpt.site"), 1)
+        suffix, host = "DOMAIN-SUFFIX,chatgpt.site", "DOMAIN,drive.iche.us"
+        for present in ([], [suffix], [host], [host, suffix]):
+            with self.subTest(present=present):
+                raw = base + b"".join((rule + "\n").encode() for rule in present)
+                path.write_bytes(raw)
+                record["sha256"] = hashlib.sha256(raw).hexdigest()
+                record["bytes"], record["lines"] = len(raw), len(raw.splitlines())
+                self.save()
+                rows = mod.source_rules(mod.build_outputs(self.root)["rules/OpenAI.list"], "OpenAI")
+                missing = [rule for rule in (suffix, host) if rule not in present]
+                self.assertEqual(rows, mod.source_rules(raw, "OpenAI upstream") + missing)
 
     def test_china_mirror_applies_only_reviewed_local_predicates(self):
         raw = (mod.ROOT / "upstream/blackmatrix7/China_All.list").read_bytes()
