@@ -5,6 +5,7 @@
 # Local change 2026-11-24: removed reviewed predicate(s) DOMAIN-SUFFIX,windows.net from generated output; upstream snapshot retained unchanged.
 # Local change 2026-12-06: ensure reviewed predicate(s) DOMAIN-SUFFIX,antpcdn.com in generated output; upstream snapshot retained unchanged.
 # Local change 2026-12-15: ensure reviewed predicate(s) DOMAIN-SUFFIX,114yygh.com in generated output; upstream snapshot retained unchanged.
+# Local change 2026-12-21: ensure reviewed predicate(s) DOMAIN,studio.qingdongauto.com in generated output; upstream snapshot retained unchanged.
 # Matching policy is assigned by the calling Surge RULE-SET.
 
 # NAME: China
@@ -3771,3 +3772,4 @@ USER-AGENT,hide*
 USER-AGENT,ting_en
 DOMAIN-SUFFIX,antpcdn.com
 DOMAIN-SUFFIX,114yygh.com
+DOMAIN,studio.qingdongauto.com

@@ -53,6 +53,7 @@
 
 - **China_All（2026-11-24）**：原样镜像，不删减任何国内直连条件。优先级冲突属于调用方配置问题，单独审查与验收，详见 [China_All 审计](CHINA-ALL-AUDIT.md)。
 
+- **China_All（2026-12-21）**：为大阪中转和 Studio 增加精确匹配 `DOMAIN,studio.qingdongauto.com`，不扩展到其他子域。由调用方的 China 规则集指定直连。
 - **OpenAI（2026-12-20）**：维护者要求将 `DOMAIN-SUFFIX,chatgpt.site` 和精确匹配的 `DOMAIN,drive.iche.us` 纳入 OpenAI 规则集。构建器逐条检查，仅追加上游缺少的条目，原始快照、指纹、规则及其顺序不变。当前有效规则由 35 条增至 37 条；表中的 35 条仍表示原始基线。回归测试验证完整规则序列及上游未来收录时的去重，策略由现有 OpenAI RULE-SET 调用方指定。
 
 ## 设备测试与回滚
